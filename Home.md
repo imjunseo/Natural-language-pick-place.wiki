@@ -22,7 +22,7 @@ LLM, 객체 인식 모델, 좌표 변환, 로봇 모션 플래닝을 연계하�
 
 ## Wiki Navigation
 
-- [[Proposal](app://-/Proposal)](Proposal) — 과제 배경, 목표 및 차별성
+- [Proposal](./Proposal) — 과제 배경, 목표 및 차별성
 - [[Team-Roles](app://-/Team-Roles)](Team-Roles) — 팀원별 역할 및 담당 업무
 - [[Schedule-Progress](app://-/Schedule-Progress)](Schedule-Progress) — 개발 일정 및 진행 상황
 - [[System-Design](app://-/System-Design)](System-Design) — 시스템 구조 및 핵심 기술
