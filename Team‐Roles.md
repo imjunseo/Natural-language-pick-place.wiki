@@ -2,7 +2,7 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1><span>Team Roles</span></h1><h2><span>Team Members</span></h2>
 팀원 | 담당 업무 | 주요 작업
--- | -- | --
+
 임준서 | 팀장 및 전체 통합 | ROS 2 인터페이스 설계, 모듈 통합, 일정 및 멘토링 관리
 이준후 | 데이터셋 및 비전 인식 | 데이터셋 구축, YOLO 기반 인식, 물체 위치 추정
 박찬민 | 명령 해석 및 사용자 인터페이스 | LLM 명령 파싱, Grounding 및 검증 로직, 웹 UI
