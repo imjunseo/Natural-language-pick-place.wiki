@@ -17,6 +17,6 @@
 
 16주차 | 최종 시연 및 결과물 정리 | 최종 시연, 문서화 및 GitHub 공개
 
-<h2><span>Next Actions</span></h2><ul><li><span><input></span><div><p><span>GitHub Repository 및 Wiki 기본 구성</span></p></div></li><li><span><input></span><div><p><span>팀원별 역할과 담당 모듈 확정</span></p></div></li><li><span><input></span><div><p><span>개발 환경 및 버전 통일</span></p></div></li><li><span><input></span><div><p><span>기업 멘토링 일정과 준비 사항 확인</span></p></div></li><li><span><input></span><div><p><span>기본 Pick &amp; Place 구현 범위 확정</span></p></div></li></ul><p><span>※ 상태는 실제 회의 및 개발 결과에 따라 갱신한다. 완료하지 않은 작업을 완료로 표시하지 않는다.</span></p></body></html><!--EndFragment-->
+<h2><span>Next Actions</span></h2><ul><li><span><input></span><div><p><span>GitHub Repository 및 Wiki 기본 구성</span></p></div></li><li><span><input></span><div><p><span>팀원별 역할과 담당 모듈 확정</span></p></div></li><li><span><input></span><div><p><span>개발 환경 및 버전 통일</span></p></div></li><li><span><input></span><div><p><span>기업 멘토링 일정과 준비 사항 확인</span></p></div></li><li><span><input></span><div><p><span>기본 Pick &amp; Place 구현 범위 확정</span></p></div></li></ul><p><span></body></html><!--EndFragment-->
 </body>
 </html>
