@@ -1,20 +1,18 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1><span>Evaluation Plan</span></h1><h2><span>1. Quantitative Goals</span></h2>
-평가 항목 | 목표
+# 평가 계획과 결과
 
-자연어 명령 해석 정확도 | 90% 이상
+| 항목 | 결과 | 조건 |
+| --- | --- | --- |
+| 정상 명령 해석 | 20/20 | 팀 작성 한국어 텍스트, 기본 해석기 |
+| 모호한 명령 되묻기 | 2/2 | 후보 선택 필요 |
+| 실행 불가 명령 차단 | 15/15 | 빈 출발칸 또는 규칙 위반 |
+| 해석 불가 입력 재요청 | 3/3 | 총 40개 자체 시험에 포함 |
+| 실물 칸 상태 판정 | 60/64 (93.8%) | 2026-12-10 시작 배치 1회, 조명 보정 포함 |
+| 판 위치 보정 잔차 | RMSE 3.3 mm | 보정에 사용한 기준 칸 7개 |
+| 수직 접근 가능 칸 | 36/64 | 현재 실물 배치에서 역기구학으로 계산 |
+| 실물 기물 이동 성공률, 평균 수행 시간 | 미측정 | 기능 시연 수행, 반복 정량 시험 미실시 |
 
-객체 인식 성능 | mAP@0.5 0.90 이상
+기존 Lab 색 분류와 4점 격자 방식은 실물 시작 배치에서 약 20칸을 잘못 판정했다. 최종 빈 판 비교 방식은 4칸을 잘못 판정했다. 시작 배치를 밝기 기준 설정에도 사용했으므로 다른 배치나 조명에서 별도 평가가 필요하다. 위치 보정 수치는 기준 칸의 적합 잔차이며 초기 계획의 영상 기반 위치 추정 오차는 미측정이다.
 
-물체 위치 추정 오차 | 높이 0~8cm에서 1cm 이내
+초기 계획의 YOLO mAP와 추론 시간은 최종 방식에 적용되지 않는다. 실제 이동 성공률과 시간, 초기 해석기와의 동일 시험 세트 비교는 후속 평가 항목이다.
 
-단일 물체 Pick & Place 최종 성공률 | 85% 이상
-
-다중 물체 및 관계 지시 작업 최종 성공률 | 75% 이상
-
-명령 입력부터 배치까지 평균 시간 | 30초 이내
-
-<p><span>※ 위 수치는 개발 완료 결과가 아니라 프로젝트에서 달성하고자 하는 목표다.</span></p><h2><span>2. Evaluation Methods</span></h2><ul><li><p><span>명령 해석: 평가용 자연어 명령 200개를 대상으로 정답과 결과 비교</span></p></li><li><p><span>객체 인식: 별도로 분리한 실제 이미지 300장을 활용해 성능 평가</span></p></li><li><p><span>좌표 변환: 물체 높이 0cm, 4cm, 8cm 조건에서 위치 오차 측정</span></p></li><li><p><span>Pick &amp; Place: 첫 시도 성공률과 재시도 포함 최종 성공률을 구분해 측정</span></p></li><li><p><span>실행 시간: 명령 입력부터 물체 배치까지 걸린 시간 측정</span></p></li></ul><h2><span>3. Comparison Baselines</span></h2><ul><li><p><span>명령 해석: 키워드 기반 규칙 파서</span></p></li><li><p><span>좌표 변환: 물체 높이 보정이 없는 평면 변환 방식</span></p></li><li><p><span>물체 인식: 미세조정 전 모델 및 YOLO 단독 방식</span></p></li><li><p><span>전체 작업: 고정 좌표 티칭 방식</span></p></li></ul><h2><span>4. Experimental Scenarios</span></h2><ul><li><p><span>L1: 단일 물체 작업</span></p></li><li><p><span>L2: 색상 또는 크기 속성을 이용한 작업</span></p></li><li><p><span>L3: 물체 간 공간 관계를 이용한 작업</span></p></li><li><p><span>L4-A: 정보를 등록한 미학습 물체 작업</span></p></li></ul><p><span>각 시나리오를 반복 수행하고, 모호한 명령 및 실행 불가능한 지시에 대한 대응도 별도로 평가한다.</span></p><h2><span>5. Data Leakage Prevention</span></h2><p><span>실제 촬영 이미지 중 평가용 데이터를 먼저 분리하고, 해당 이미지를 학습 및 합성 데이터 생성에 사용하지 않는다. 최종 평가는 실제 이미지와 실제 로봇 작업 결과를 중심으로 수행한다.</span></p><h2><span>6. Result Recording</span></h2><p><span>평가가 끝나면 다음 항목을 기록한다.</span></p><ul><li><p><span>실험 날짜 및 조건</span></p></li><li><p><span>사용한 모델과 설정</span></p></li><li><p><span>평가 데이터 수</span></p></li><li><p><span>측정 결과 및 목표 달성 여부</span></p></li><li><p><span>실패 사례와 원인 분석</span></p></li><li><p><span>후속 개선 계획</span></p></li></ul></body></html><!--EndFragment-->
-</body>
-</html>
+[실물 시험 과정과 비교 근거](https://github.com/imjunseo/Natural-language-pick-place/blob/main/docs/2026-12-10_실물_체스로봇_작업기록.md)

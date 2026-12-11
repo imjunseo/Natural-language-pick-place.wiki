@@ -1,35 +1,14 @@
-# 자연어 명령과 비전 인식 기반 소형 로봇 매니퓰레이터 Pick & Place 시스템 개발
+# 자연어 명령 기반 체스 로봇
 
-## Project Overview
+사용자가 터미널에 한국어 문장을 입력하면 체스 규칙을 검증하고 OMX-F 로봇팔이 기물을 옮긴다. 카메라를 켜면 실물 판 상태를 전후로 확인한다.
 
-본 프로젝트는 사용자의 자연어 명령을 해석하고, 비전 인식을 통해 물체의 위치를 파악한 뒤, 소형 로봇팔이 해당 물체를 집어 지정된 위치로 옮기는 Pick & Place 시스템을 개발하는 것을 목표로 한다.
+AI P-실무프로젝트 3분반 2조 일론머스크의 왼팔. KETI 지능로보틱스연구센터 연계 과제.
 
-LLM, 객체 인식 모델, 좌표 변환, 로봇 모션 플래닝을 연계하여 사용자가 직접 로봇의 좌표를 지정하지 않아도 자연어로 작업을 지시할 수 있는 시스템을 구현하고자 한다.
+- [실행 안내](https://github.com/imjunseo/Natural-language-pick-place/tree/main/chess_robot)
+- [시스템 설계](./System‐Design)
+- [평가 계획과 결과](./Evaluation‐Plan)
+- [진행 과정](./Schedule‐Progress)
+- [팀 역할](./Team‐Roles)
+- [초기 제안서](./Proposal)
 
-## Project Goals
-
-- 자연어 명령을 구조화된 작업 명세로 변환
-- 비전 기반 물체 인식 및 위치 추정
-- 로봇 좌표계와 카메라 좌표계 간 변환
-- 실행 전 작업 가능 여부 검증 및 실패 시 재시도
-- ROS 2 기반의 모듈형 Pick & Place 시스템 구현
-
-## Team Information
-
-- 팀명: 일론머스크의 왼팔
-- 분반 및 조: 3분반 2조
-- 과제 연계 기관: KETI 지능로보틱스연구센터
-
-## Wiki Navigation
-
-- [Proposal](./Proposal) — 과제 배경, 목표 및 차별성
-- [Team-Roles](./Team-Roles) — 팀원별 역할 및 담당 업무
-- [Schedule-Progress](./Schedule-Progress) — 개발 일정 및 진행 상황
-- [System-Design](./System-Design) — 시스템 구조 및 핵심 기술
-- [Evaluation-Plan](./Evaluation-Plan) — 평가 목표 및 평가 방법
-
-## Development Status
-
-현재 단계: 사전발표 및 개발 계획 수립
-
-
+최종 실물 시연에서 체크메이트 시나리오를 수행했다. 해당 영상에서는 카메라를 끄고 매 수를 사람이 확인했다. 카메라로 도착칸을 검사한 사례는 별도 기능 시연에 포함됐다.

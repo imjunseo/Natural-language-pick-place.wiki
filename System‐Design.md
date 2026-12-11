@@ -1,22 +1,17 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1><span>System Design</span></h1><h2><span>1. System Overview</span></h2><p><span>본 시스템은 자연어 명령 해석, 비전 인식, 좌표 변환, 작업 검증, 로봇 모션 플래닝을 연결하는 ROS 2 기반 모듈형 시스템으로 설계한다.</span></p><h2><span>2. Processing Pipeline</span></h2><ol start="1"><li><p><span>사용자가 웹 UI에 자연어 명령을 입력한다.</span></p></li><li><p><span>LLM이 명령에서 대상 물체, 목적지 및 공간 관계를 추출한다.</span></p></li><li><p><span>로봇팔이 정해진 관측 자세로 이동해 카메라 영상을 획득한다.</span></p></li><li><p><span>YOLO 기반 모델로 물체를 탐지하고 색상·크기 등을 분석한다.</span></p></li><li><p><span>필요한 경우 미학습 물체 탐지 모델을 추가로 활용한다.</span></p></li><li><p><span>카메라 보정 정보와 물체 높이를 이용해 로봇 좌표를 추정한다.</span></p></li><li><p><span>대상 존재 여부, 작업 영역 및 도달 가능성을 검증한다.</span></p></li><li><p><span>검증을 통과하면 MoveIt 2를 통해 로봇 동작을 계획하고 실행한다.</span></p></li><li><p><span>실행 후 다시 관측해 작업 성공 여부를 확인하고, 실패 시 재시도를 수행한다.</span></p></li></ol><h2><span>3. Main Components</span></h2>
-구성 요소 | 역할
+# 최종 시스템 설계
 
-LLM Parser | 자연어 명령을 구조화된 작업 명세로 변환
+## 입력과 검증
 
-Vision Module | 물체 탐지 및 필요한 속성 분석
+1. 터미널에서 한국어 텍스트를 입력한다. 예를 들어 시작 배치에서 ‘흰색 폰 e4로 옮겨줘’를 입력하면 e2의 폰을 후보로 찾는다.
+2. 기본 키워드 해석기가 색, 기물, 칸, 잡기와 특수 수 표현을 읽는다. 필요하면 LLM 보조를 설정할 수 있다.
+3. python-chess가 합법 수를 판정한다. 후보가 여러 개면 다시 묻고, 게임 종료 이후에는 새 게임을 안내한다.
+4. 합법 수를 로봇 작업으로 나누고 실물 도달 범위를 검사한다. 잡기는 상대 기물을 먼저 치우고, 캐슬링은 킹과 룩을 순서대로 옮긴다. 실물 승격에서 교체는 사람이 한다.
 
-Coordinate Transform | 카메라 좌표와 로봇 좌표 간 변환
+## 판 상태와 로봇 제어
 
-Task Manager | 명령과 인식 결과 확인, 실행 전 검증
+- 실물 비전은 빈 판과 비교해 빈칸·백·흑을 판정한다. 접이식 판의 반쪽을 각 4점으로 보정하고 조명 변화를 보정한다. 기물 종류는 초기 배치와 수 기록으로 관리한다.
+- 사전 판 상태 불일치 시 기본 동작은 정지다. 사용자가 명시적으로 승인하면 실행할 수 있다. 사후 불일치 때는 재촬영, 수 기록 취소 또는 진행을 고른다. 실물 복구는 사람이 한다.
+- 로봇팔에 기준 칸을 직접 가르쳐 판 위치를 보정한다. 수직 집기 역기구학으로 관절 궤적을 계산하고 ROS 2의 관절 궤적과 집게 액션을 이용한다. 실제 기물 위치를 카메라로 찾는 옵션은 실험 기능으로 기본 설정에서 꺼져 있다.
+- Gazebo에는 판, 기물, 카메라, ArUco 마커를 포함했다. 기본 모드는 팔의 궤적을 실행하고 기물 모델의 위치를 갱신한다. 물리 파지 시험은 별도 모드로 제공한다.
 
-Motion Planning | 로봇의 이동 경로 및 동작 계획
-
-Web UI | 명령 입력 및 사용자 확인 요청
-
-Monitoring | 실행 결과 확인 및 재시도 처리
-
-<h2><span>4. Development Environment</span></h2><ul><li><p><span>Robot: ROBOTIS OMX-AI</span></p></li><li><p><span>Middleware: ROS 2 Jazzy</span></p></li><li><p><span>Motion Planning: MoveIt 2</span></p></li><li><p><span>Vision: YOLO 계열 모델 및 OpenCV</span></p></li><li><p><span>Additional Models: Grounding DINO 또는 OWLv2, SAM 2 활용 검토</span></p></li><li><p><span>Version Control: Git 및 GitHub</span></p></li></ul><p><span>※ 실제 개발 환경에서 설치 가능 여부와 하드웨어 호환성을 확인한 뒤 최종 기술 구성을 확정한다.</span></p><h2><span>5. Main Technical Risks</span></h2><ul><li><p><span>RGB 카메라 기반 위치 추정의 오차</span></p></li><li><p><span>물체 높이 및 기준점 정보의 불확실성</span></p></li><li><p><span>로봇의 작업 영역과 가반하중 제한</span></p></li><li><p><span>미학습 물체 인식의 정확도</span></p></li><li><p><span>모듈 통합 과정에서 발생할 수 있는 인터페이스 오류</span></p></li></ul><h2><span>6. Risk Mitigation</span></h2><p><span>핵심 기능부터 단계적으로 구현하고, 좌표 변환 오차와 로봇 작업 범위를 먼저 측정한다. 미학습 물체 인식 등 추가 기능은 기본 Pick &amp; Place가 안정적으로 동작한 이후 확장한다.</span></p></body></html><!--EndFragment-->
-</body>
-</html>
+[구현 코드 및 실행 절차](https://github.com/imjunseo/Natural-language-pick-place/tree/main/chess_robot)
